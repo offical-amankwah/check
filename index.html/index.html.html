@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #fff5f5;
+            overflow: hidden; /* Prevent scrolling */
+            height: 100vh;
+            width: 100vw;
+        }
+        .handwritten { font-family: 'Dancing Script', cursive; }
+        
+        /* Page State Handling */
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease-in-out;
+            background: linear-gradient(135deg, #fff5f5 0%, #f5f3ff 100%);
+        }
+        .page.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Photo Strip Styling */
+        .strip-container {
+            position: relative;
+            width: 160px;
+            background: white;
+            padding: 10px 10px 25px 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .photo-slot {
+            width: 100%;
+            height: 120px;
+            background: #f3f4f6;
+            margin-bottom: 6px;
+            overflow: hidden;
+        }
+        .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 25px;
+            background: rgba(251, 207, 232, 0.7);
+            z-index: 10;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        .heart-particle {
+            position: fixed; color: #fca5a5; pointer-events: none;
+            animation: float 10s linear infinite; z-index: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fixed top-5 right-5 z-50">
+        <button id="musicToggle" class="bg-white/80 p-3 rounded-full shadow-md text-pink-400">
+            🎵 <span id="musicStatus">Off</span>
+        </button>
+        <audio id="bgMusic" loop src="Raindance 34.m4a"></audio> 
+    </div>
+
+    <section id="page1" class="page active">
+        <h1 class="handwritten text-4xl md:text-5xl text-pink-500 mb-12 text-center z-10">Little Moments, Big Feelings</h1>
+        
+        <div class="flex justify-center items-center gap-4 mb-10 scale-90 md:scale-100 z-10">
+            <div class="strip-container -rotate-6">
+                <div class="tape"></div>
+                <div class="photo-slot"><img src="queen.jpeg"></div>
+                <div class="photo-slot"><img src="gang.jpeg"></div>
+                <div class="photo-slot"><img src="dinner.jpeg"></div>
+                <div class="photo-slot"><img src="WhatsApp Image 2026-01-24 at 9.54.00 PM (2).jpeg"></div>
+                <p class="handwritten text-center text-gray-400 mt-2">Always you.</p>
+            </div>
+            <div class="strip-container rotate-6">
+                <div class="tape" style="background: rgba(214, 187, 255, 0.7);"></div>
+                <div class="photo-slot"><img src="frankies.jpeg"></div>
+                <div class="photo-slot"><img src="CUTE.jpeg"></div>
+                <div class="photo-slot"><img src="Car trip.jpeg"></div>
+                <div class="photo-slot"><img src="fav.jpeg"></div>
+                <p class="handwritten text-center text-gray-400 mt-2">Favorite days.</p>
+            </div>
+        </div>
+
+        <button onclick="goToPage(2)" class="z-10 bg-pink-400 text-white px-8 py-3 rounded-full shadow-lg hover:bg-pink-500 transition-all flex items-center gap-2">
+            Every moment feels special with you <span>💋</span>
+        </button>
+    </section>
+
+    <section id="page2" class="page">
+        <div class="max-w-xl text-center z-10">
+            <h2 class="handwritten text-4xl text-purple-500 mb-8">Why You Mean So Much to Me</h2>
+            <div class="bg-white/50 p-8 rounded-3xl border border-white shadow-inner mb-8">
+                <p id="typingMessage" class="text-lg text-gray-700 leading-relaxed min-h-[100px]"></p>
+            </div>
+            <button onclick="goToPage(3)" class="text-pink-400 font-medium hover:scale-105 transition-transform">
+                I am not done yett... ➔
+            </button>
+        </div>
+    </section>
+
+    <section id="page3" class="page">
+        <h2 class="handwritten text-4xl text-pink-500 mb-8 z-10">From My Heart to Yours</h2>
+        <div class="w-full max-w-md aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-white z-10">
+            <video id="loveVideo" controls class="w-full h-full bg-black">
+                <source src="my grey.mp4" type="video/mp4">
+            </video>
+        </div>
+        <button onclick="goToPage(4)" class="mt-12 px-10 py-4 bg-pink-400 text-white rounded-full shadow-xl hover:bg-pink-500 transition-all z-10">
+            I have one last question...
+        </button>
+    </section>
+
+    <section id="page4" class="page">
+        <div class="text-center z-10">
+            <h1 class="handwritten text-6xl text-pink-600 mb-20">Will you be my Valentine Ms Grey? ❤️</h1>
+            
+            <div id="buttonArea" class="flex flex-col md:flex-row items-center justify-center gap-12 h-32 relative">
+                <button id="yesBtn" onclick="handleYes()" class="px-14 py-5 bg-pink-500 text-white rounded-full text-3xl font-bold shadow-2xl hover:scale-110 active:scale-95 transition-all">
+                    YES! 💖
+                </button>
+                
+                <button id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()" class="px-8 py-3 bg-white text-gray-400 rounded-full text-lg shadow-md transition-all">
+                    No 🙃
+                </button>
+            </div>
+
+            <div id="successMessage" class="hidden mt-10">
+                <h2 class="handwritten text-5xl text-pink-500 animate-bounce">Yayyy she said yes Guys! 😍</h2>
+                <p class="text-gray-500 mt-4">I can't wait to spend the day with you.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentPage = 1;
+        const music = document.getElementById('bgMusic');
+        const video = document.getElementById('loveVideo');
+
+        // Page Navigation
+        function goToPage(pageNum) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            
+            // Show new page
+            const nextPage = document.getElementById('page' + pageNum);
+            nextPage.classList.add('active');
+            
+            // Pause music/video based on page
+            if (pageNum === 3) {
+                music.pause();
+            } else if (pageNum === 2) {
+                startTyping();
+            }
+        }
+
+        // Typing effect
+        function startTyping() {
+            const text = "Since the day we met, you've turned my ordinary moments into extraordinary memories. I love your kindness, your smile, and the way you make me feel like I can take on the world. You aren't just my girlfriend; you're my favorite person.";
+            const target = document.getElementById('typingMessage');
+            if(target.innerHTML !== "") return;
+            let i = 0;
+            function type() {
+                if (i < text.length) { target.innerHTML += text.charAt(i); i++; setTimeout(type, 45); }
+            }
+            type();
+        }
+
+        // Playful No Button
+        function moveNoButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.innerText = ["Try again 😜", "Nope! 😌", "You sure about that 😉", "You're funny 😂"][Math.floor(Math.random()*4)];
+        }
+
+        // Yes Celebration
+        function handleYes() {
+            document.getElementById('buttonArea').classList.add('hidden');
+            document.getElementById('successMessage').classList.remove('hidden');
+            
+            confetti({
+                particleCount: 200,
+                spread: 100,
+                origin: { y: 0.6 },
+                colors: ['#ff69b4', '#ff1493', '#fff']
+            });
+        }
+
+        // Floating Hearts Background
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = ['❤️', '💖', '✨', '🌸'][Math.floor(Math.random()*4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+        setInterval(createHeart, 600);
+
+        // Music Toggle
+        document.getElementById('musicToggle').onclick = function() {
+            if (music.paused) { music.play(); this.innerHTML = '🎵 On'; }
+            else { music.pause(); this.innerHTML = '🎵 Off'; }
+        };
+    </script>
+</body>
+</html>
